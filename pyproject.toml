@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aws-tf-diff"
+version = "0.1.0"
+description = "Compare live AWS infrastructure with Terraform state and generate AI-assisted remediation reports"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["aws", "terraform", "infrastructure", "drift-detection", "compliance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "boto3>=1.34.0",
+    "botocore>=1.34.0",
+    "anthropic>=0.25.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "tenacity>=8.2.0",
+    "structlog>=24.1.0",
+    "PyYAML>=6.0.1",
+    "python-dotenv>=1.0.0",
+    "jinja2>=3.1.3",
+]
+
+[project.scripts]
+aws-tf-diff = "aws_tf_diff.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0",
+    "moto[ec2,iam,s3,rds,lambda,elbv2]>=5.0.0",
+    "freezegun>=1.4.0",
+    "coverage>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "mypy>=1.8.0",
+    "ruff>=0.3.0",
+    "types-PyYAML>=6.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aws_tf_diff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src/aws_tf_diff"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "S"]
+ignore = ["S101", "S603", "S607"]

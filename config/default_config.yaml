@@ -1,0 +1,50 @@
+# =============================================================================
+# aws-tf-diff default configuration
+# Copy and customize for your environment.
+# Secrets (API keys, role ARNs) should be provided via environment variables,
+# not hardcoded here.
+# =============================================================================
+
+aws:
+  regions:
+    - us-east-1
+  # assume_role_arn: arn:aws:iam::123456789012:role/ReadOnlyScanner
+  session_name: aws-tf-diff-scan
+  # external_id: my-external-id
+  # profile: my-named-profile
+  max_concurrency: 5
+
+terraform:
+  state_bucket: my-terraform-state-bucket
+  state_key: terraform.tfstate
+  state_region: us-east-1
+  # assume_role_arn: arn:aws:iam::123456789012:role/TFStateReader
+
+ai:
+  enabled: true
+  model: claude-sonnet-4-6
+  max_tokens: 4096
+  timeout_seconds: 120
+  # api_key is read from ANTHROPIC_API_KEY env var
+
+security:
+  redact_attributes: true
+  redaction_placeholder: "[REDACTED]"
+  # Additional patterns appended to built-in defaults:
+  # sensitive_key_patterns:
+  #   - my_custom_secret_field
+  # sensitive_value_patterns:
+  #   - "MY_CORP_TOKEN_[A-Z0-9]{32}"
+
+output:
+  directory: ./output
+  save_aws_inventory: true
+  save_tf_inventory: true
+  save_comparison_report: true
+  save_summary_report: true
+  pretty_json: true
+
+logging:
+  level: INFO
+  format: json
+  # audit_log_file: ./output/audit.log  (defaults to output/{execution_id}/audit.log)

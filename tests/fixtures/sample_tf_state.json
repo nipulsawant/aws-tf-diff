@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 12,
+  "lineage": "test-lineage-uuid",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "web",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": null,
+          "schema_version": 1,
+          "attributes": {
+            "id": "i-0abc123def456789a",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:instance/i-0abc123def456789a",
+            "instance_type": "t3.medium",
+            "ami": "ami-0c55b159cbfafe1f0",
+            "key_name": "my-key",
+            "subnet_id": "subnet-0a1b2c3d4e5f60001",
+            "vpc_security_group_ids": ["sg-0a1b2c3d4e5f60001"],
+            "tags": {
+              "Name": "web-server",
+              "Environment": "prod"
+            },
+            "password": "SHOULD_BE_REDACTED",
+            "user_data": "SHOULD_BE_REDACTED"
+          },
+          "sensitive_attributes": [],
+          "dependencies": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": null,
+          "schema_version": 1,
+          "attributes": {
+            "id": "vpc-0a1b2c3d4e5f60001",
+            "arn": "arn:aws:ec2:us-east-1:123456789012:vpc/vpc-0a1b2c3d4e5f60001",
+            "cidr_block": "10.0.0.0/16",
+            "enable_dns_support": true,
+            "enable_dns_hostnames": false,
+            "instance_tenancy": "default",
+            "tags": {
+              "Name": "main-vpc",
+              "Environment": "prod"
+            }
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "lambda_exec",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": null,
+          "schema_version": 0,
+          "attributes": {
+            "id": "lambda-exec-role",
+            "arn": "arn:aws:iam::123456789012:role/lambda-exec-role",
+            "name": "lambda-exec-role",
+            "path": "/",
+            "max_session_duration": 3600,
+            "description": "Lambda execution role"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "data",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": null,
+          "schema_version": 0,
+          "attributes": {
+            "id": "my-data-bucket-prod",
+            "arn": "arn:aws:s3:::my-data-bucket-prod",
+            "bucket": "my-data-bucket-prod"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "processor",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "index_key": null,
+          "schema_version": 0,
+          "attributes": {
+            "id": "data-processor",
+            "arn": "arn:aws:lambda:us-east-1:123456789012:function:data-processor",
+            "function_name": "data-processor",
+            "runtime": "python3.11",
+            "handler": "handler.main",
+            "memory_size": 256,
+            "timeout": 30,
+            "environment": {
+              "variables": {
+                "DB_HOST": "db.example.com",
+                "DB_PASSWORD": "SHOULD_BE_REDACTED"
+              }
+            }
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "aws_caller_identity",
+      "name": "current",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "account_id": "123456789012"
+          }
+        }
+      ]
+    }
+  ]
+}
